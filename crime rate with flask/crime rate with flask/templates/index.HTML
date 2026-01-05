@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Crime Rate Analysis</title>
+  <link href='https://fonts.googleapis.com/css?family=Pacifico' rel='stylesheet' type='text/css'>
+  <link href='https://fonts.googleapis.com/css?family=Arimo' rel='stylesheet' type='text/css'>
+  <link href='https://fonts.googleapis.com/css?family=Hind:300' rel='stylesheet' type='text/css'>
+  <link href='https://fonts.googleapis.com/css?family=Open+Sans+Condensed:300' rel='stylesheet' type='text/css'>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style1.css') }}">
+
+  <style>
+    body {
+      background-image: url('static/download.png');
+      background-size: 100% 100%;
+      background-repeat: no-repeat;
+      font-family: 'Arimo', sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    .login {
+      width: 300px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.8);
+      padding: 20px;
+      border-radius: 5px;
+      box-shadow: 0px 0px 10px 0px rgba(0,0,0,0.3);
+    }
+
+    h1 {
+      font-family: 'Pacifico', cursive;
+      text-align: center;
+      margin-bottom: 30px;
+      color: blue;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      margin-bottom: 10px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      box-sizing: border-box;
+      color: blue;
+    }
+
+    button[type="submit"] {
+      width: 100%;
+      background-color: #4CAF50;
+      color: white;
+      padding: 10px;
+      margin-top: 10px;
+      margin-bottom: 10px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button[type="submit"]:hover {
+      background-color: #45a049;
+    }
+
+    /* Modal Popup Styles */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 50%;
+      background: rgba(0, 0, 0, 0.8);
+      color: white;
+      padding: 20px;
+      text-align: center;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+    }
+  </style>
+</head>
+
+<body ondblclick="resetPage()">
+ <div class="login">
+    <h1>Crime Rate Analysis</h1>
+
+    <form id="crimeForm" action="{{ url_for('predict')}}" method="post">
+      <input type="text" name="CRIME HEAD" placeholder="CRIME HEAD" required="required" />
+      <input type="text" name="2001" placeholder="2001" required="required" />
+      <input type="text" name="2002" placeholder="2002" required="required" />
+      <input type="text" name="2003" placeholder="2003" required="required" />
+      <input type="text" name="2004" placeholder="2004" required="required" />
+      <input type="text" name="2005" placeholder="2005" required="required" />
+      <input type="text" name="2006" placeholder="2006" required="required" />
+      <input type="text" name="2007" placeholder="2007" required="required" />
+      <input type="text" name="2008" placeholder="2008" required="required" />
+      <input type="text" name="2009" placeholder="2009" required="required" />
+      <input type="text" name="2010" placeholder="2010" required="required" />
+      <input type="text" name="2011" placeholder="2011" required="required" />
+      <input type="text" name="2012" placeholder="2012" required="required" />
+      <button type="submit">Predict</button>
+    </form>
+
+    <br>
+    <br>
+
+    <form action="/image">
+        <button type="submit">Image</button>
+    </form>
+ </div>
+
+ <!-- Modal Popup -->
+ <div id="predictionModal" class="modal">
+    <p id="predictionText"></p>
+ </div>
+
+ <script>
+    // Get the prediction text from Flask
+    var predictionText = "{{ prediction_text }}";
+
+    if (predictionText) {
+      // Display modal with prediction
+      var modal = document.getElementById("predictionModal");
+      var textElement = document.getElementById("predictionText");
+      textElement.innerHTML = predictionText;
+      modal.style.display = "block";
+
+      // Hide the modal after 1 minute (60000ms)
+      setTimeout(function() {
+        modal.style.display = "none";
+      }, 60000);
+    }
+
+    // Function to clear inputs and reset page on double tap
+    function resetPage() {
+      document.getElementById("crimeForm").reset(); // Clear form inputs
+      document.getElementById("predictionModal").style.display = "none"; // Hide modal
+    }
+ </script>
+
+</body>
+</html>
